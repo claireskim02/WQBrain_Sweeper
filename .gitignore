@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.DS_Store
+
+# Local data and generated outputs
+data/
+results/
+memory/
+*.log
+
+# Secrets
+credentials.json
+credential.txt
+*.key
+*.env

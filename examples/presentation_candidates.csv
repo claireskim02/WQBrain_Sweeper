@@ -1,0 +1,6 @@
+name,expression
+gap_fade_z_63,"gap = open / ts_delay(close, 1) - 1; z = ts_zscore(gap, 252); gap_sig = rank(-ts_mean(z, 63)); alpha = 0.82 * gap_sig + 0.18 * rank(adv20);"
+gap_fade_z_90,"gap = open / ts_delay(close, 1) - 1; z = ts_zscore(gap, 252); gap_sig = rank(-ts_mean(z, 90)); alpha = 0.82 * gap_sig + 0.18 * rank(adv20);"
+breakout_fade_quality_120,"breakout = close / ts_max(close, 120) - 1; range = ts_mean((high - low) / close, 120); sig = rank(-(breakout - range)); alpha = 0.82 * sig + 0.18 * rank(adv20);"
+liquidity_recovery_reversal,"dollar_vol = close * volume; illiq = abs(returns) / dollar_vol; liq_improve = rank(-ts_delta(ts_zscore(illiq, 252), 20)); rev = rank(-(ts_delta(close, 63) / ts_delay(close, 63))); alpha = 0.45 * liq_improve + 0.20 * rev + 0.35 * rank(adv20);"
+active_reversal,"active = rank(ts_mean(volume / adv20, 20)); rev = rank(-(ts_delta(close, 63) / ts_delay(close, 63))); alpha = 0.50 * active + 0.35 * rev + 0.15 * rank(adv20);"

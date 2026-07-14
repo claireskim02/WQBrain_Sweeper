@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sweeps": [
+    "examples/sample_robustness_results.csv"
+  ],
+  "families": [
+    {
+      "family": "gap_fade",
+      "observations": 10,
+      "best_name": "gap_fade_z_liq_63",
+      "best_fitness": 1.2236,
+      "best_sharpe": 1.1553,
+      "best_recent_sharpe": 2.3708,
+      "best_decay": 10,
+      "best_truncation": 0.06,
+      "median_fitness": 0.5619000000000001,
+      "median_recent_sharpe": 2.09885
+    },
+    {
+      "family": "breakout_fade",
+      "observations": 10,
+      "best_name": "breakout_fade_quality_liq_120",
+      "best_fitness": 0.8201,
+      "best_sharpe": 0.7628,
+      "best_recent_sharpe": 2.8929,
+      "best_decay": 10,
+      "best_truncation": 0.06,
+      "median_fitness": 0.6252,
+      "median_recent_sharpe": 3.0758
+    }
+  ],
+  "recommendations": [
+    "Exploit `gap_fade`: strong robust branch. Sweep nearby lookbacks and keep decay near 10.",
+    "Develop `breakout_fade`: recent-year behavior is strong but overall fitness is weaker. Add smoothing or risk/liquidity guard."
+  ]
+}
